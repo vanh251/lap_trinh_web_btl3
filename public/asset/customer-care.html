@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin - Customer Care View</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Design System Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed": "#271901",
+                    "on-error-container": "#93000a",
+                    "on-primary": "#ffffff",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "inverse-surface": "#303032",
+                    "outline-variant": "#c6c6cd",
+                    "secondary-fixed": "#d3e4fe",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-container": "#271901",
+                    "inverse-primary": "#bec6e0",
+                    "on-surface": "#1b1b1d",
+                    "surface-bright": "#fcf8fa",
+                    "primary": "#000000",
+                    "outline": "#76777d",
+                    "secondary": "#505f76",
+                    "secondary-container": "#d0e1fb",
+                    "background": "#fcf8fa",
+                    "inverse-on-surface": "#f3f0f2",
+                    "on-primary-container": "#7c839b",
+                    "primary-container": "#131b2e",
+                    "surface-variant": "#e4e2e4",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "tertiary-fixed-dim": "#dec29a",
+                    "on-primary-fixed": "#131b2e",
+                    "surface-container-lowest": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#45464d",
+                    "on-tertiary-fixed-variant": "#574425",
+                    "surface-tint": "#565e74",
+                    "surface-dim": "#dcd9db",
+                    "primary-fixed": "#dae2fd",
+                    "surface-container-low": "#f6f3f5",
+                    "surface-container-highest": "#e4e2e4",
+                    "on-background": "#1b1b1d",
+                    "on-secondary-container": "#54647a",
+                    "on-error": "#ffffff",
+                    "surface-container": "#f0edef",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "on-secondary-fixed": "#0b1c30",
+                    "surface": "#fcf8fa",
+                    "on-tertiary-container": "#98805d",
+                    "tertiary-fixed": "#fcdeb5",
+                    "tertiary": "#000000",
+                    "on-secondary": "#ffffff",
+                    "surface-container-high": "#eae7e9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-sm": "8px",
+                    "stack-lg": "32px",
+                    "stack-md": "16px",
+                    "base-unit": "4px",
+                    "gutter": "16px",
+                    "container-padding": "24px"
+            },
+            "fontFamily": {
+                    "h2": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-base": ["Inter"],
+                    "data-mono": ["Inter"],
+                    "h3": ["Inter"],
+                    "h1": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-base": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "data-mono": ["14px", {"lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                    "h3": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "h1": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap');
+    </style>
+</head>
+<body class="bg-surface text-on-surface h-screen overflow-hidden flex flex-col font-sans">
+<!-- JSON Component: SideNavBar -->
+<aside class="bg-[#0F172A] dark:bg-slate-950 font-['Inter'] text-sm font-medium fixed left-0 top-0 h-screen w-[260px] border-r border-slate-800 shadow-xl flex flex-col h-full py-8 z-50">
+<div class="px-6 mb-8 flex flex-col gap-1">
+<span class="text-lg font-black text-white tracking-wider">Admin Suite</span>
+<span class="text-slate-400 text-xs">v2.4.0</span>
+</div>
+<nav class="flex flex-col gap-2">
+<!-- Inactive: Dashboard -->
+<a class="flex items-center gap-3 px-6 py-3 text-slate-400 hover:bg-slate-800/60 hover:text-white transition-all duration-200 active:scale-[0.98] transition-transform" href="admin-dashboard.html">
+                Dashboard
+            </a>
+<!-- Inactive: Customers -->
+<a class="flex items-center gap-3 px-6 py-3 text-slate-400 hover:bg-slate-800/60 hover:text-white transition-all duration-200 active:scale-[0.98] transition-transform" href="customer-management.html">
+                Customers
+            </a>
+<!-- Inactive: Payments -->
+<a class="flex items-center gap-3 px-6 py-3 text-slate-400 hover:bg-slate-800/60 hover:text-white transition-all duration-200 active:scale-[0.98] transition-transform" href="payment-management.html">
+                Payments
+            </a>
+<!-- Active: Support -->
+<a class="flex items-center gap-3 px-6 py-3 text-white border-l-4 border-slate-50 bg-slate-800/40 hover:bg-slate-800/60 transition-all duration-200 active:scale-[0.98] transition-transform" href="customer-care.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">support_agent</span>
+                Support
+            </a>
+</nav>
+</aside>
+<!-- JSON Component: TopNavBar -->
+<header class="bg-white dark:bg-slate-900 text-[#0F172A] dark:text-slate-100 font-['Inter'] text-sm tracking-tight sticky top-0 z-40 w-full border-b border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between px-8 h-16 ml-[260px]" style="width: calc(100% - 260px);">
+<!-- Search Area (on_left configuration) -->
+<div class="flex items-center gap-6 flex-1">
+<span class="hidden md:block text-xl font-bold text-slate-900 dark:text-white cursor-pointer active:opacity-70 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md transition-colors px-2 py-1">Dashboard</span>
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-transparent rounded-md text-sm focus:border-slate-300 focus:ring-0 focus:bg-white dark:focus:bg-slate-900 transition-colors text-slate-900 dark:text-slate-100 placeholder-slate-500" placeholder="Search..." type="text"/>
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors cursor-pointer active:opacity-70 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border border-white dark:border-slate-900"></span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-800 mx-2"></div>
+<div class="flex items-center gap-3 cursor-pointer active:opacity-70 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md transition-colors p-1.5 pr-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden shrink-0">
+<img alt="Admin Profile Avatar" class="w-full h-full object-cover" data-alt="close up professional headshot of woman with dark hair in well lit studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdXZIRSBqZ8KfB6TjaeHB5XK0cR0M6sQijcKDm70G3SwMSJVeP_O4nN0qSmR2kfZdkxeFMRj-uGXvOF3HxplvKMoOxWLFOHBjNKCixDQIeKNuGHidRJXv_YhMv7FCVgPjDsA-gaRC8Lx8vFgUHk3AYQ_NN19EVe8t2IDb3Y6A5490k7t7jODUPwY4liCx9VNAxHx0gLts8uqExG2F7bm6IS8HwCPOvHiUquuw9tXao9ymPBSCDAEe16RepkjZWJL7TktfBBUqX0Tc"/>
+</div>
+<span class="text-slate-900 dark:text-white font-bold hidden sm:block text-sm">Admin User</span>
+</div>
+</div>
+</header>
+<!-- Main Content: Split View -->
+<main class="flex-1 ml-[260px] flex overflow-hidden bg-surface">
+<!-- Left Panel: Ticket List -->
+<section class="w-1/3 min-w-[320px] max-w-[400px] border-r border-outline-variant bg-surface-container flex flex-col h-full z-10 shadow-[4px_0_12px_rgba(15,23,42,0.02)]">
+<!-- List Header -->
+<div class="p-container-padding border-b border-outline-variant bg-surface-container-lowest flex items-center justify-between shrink-0">
+<div class="flex flex-col gap-1">
+<h2 class="font-h3 text-h3 text-on-surface">Active Inquiries</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="ticketCount">14 open tickets</span>
+</div>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+</div>
+<!-- List Items -->
+<div class="flex-1 overflow-y-auto" id="ticketList">
+<!-- Ticket Item (Active) -->
+<div class="p-4 border-b border-outline-variant bg-primary-fixed cursor-pointer relative border-l-4 border-l-primary group">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-dim overflow-hidden shrink-0 border border-outline-variant">
+<img alt="" class="w-full h-full object-cover" data-alt="portrait of a man with a beard looking serious in natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnOm-FnMplMVW4Cxbi3sYsasQpNUSYkKKuZkFA_IBj71Gc0Sxz68cf3UCcIPE4dEgfshxUHLLD0l-f3xN3Al-ph2tgf8HO7Ef72v__mEjN-yP0Wx2UmnZwoXx_4vuv3o6G5v4PbtJcXIbJTrpwlfXjsZsO-ZiIL44-_j3a2yrV7dbU5rOjB-uf2hhAe_Nkop4bPm4FMREcRM3VnMnOG8fErmlCce6CP8L4U26ugnDENtpPiE45uGqjwYkZ7sxl2fbnfRwl6CRnJFI"/>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Marcus Chen</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Order #992-B</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap">2m ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 pr-4 leading-relaxed">
+                        I received the wrong item in my recent shipment. The packing slip says 'Pro Model' but the box contains the standard version.
+                    </p>
+</div>
+<!-- Ticket Item (Unread) -->
+<div class="p-4 border-b border-outline-variant bg-surface-container-lowest hover:bg-surface-container transition-colors cursor-pointer border-l-4 border-l-transparent">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-dim overflow-hidden shrink-0 border border-outline-variant relative">
+<img alt="" class="w-full h-full object-cover" data-alt="smiling mature woman in professional business attire looking at camera" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOIfmCqwcZkqatWf7rKgB4JRrDUHhE1zrZEFq33jRaffe3Jlu0luRmW6QUA8b-7z1-9os5RQY2T5wvVe6UhmDFcygL_twO13uSM4-g1WewkC9MseNq8d-g9bwg5ses-YjwbGyRo_cmNVtq5AntklHrP0DoL9geGQxo8OHPdmVSytKopH9d_-Dy6uOE4CkKiQ9AFb7LzTAsEUhq7q_oJGoduFzku_GqdJ7wHwFqiK4Q9aG1Xqn2a3Evf3xctVuatpmmnlCAAUSuq-4"/>
+<span class="absolute top-0 right-0 w-3 h-3 bg-error border-2 border-surface-container-lowest rounded-full"></span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Sarah Jenkins</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Billing Question</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap text-error font-semibold">15m ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface font-medium line-clamp-2 pr-4 leading-relaxed">
+                        Why was I charged twice for my subscription this month? I need this refunded immediately.
+                    </p>
+</div>
+<!-- Ticket Item (Read) -->
+<div class="p-4 border-b border-outline-variant bg-surface-container-lowest hover:bg-surface-container transition-colors cursor-pointer border-l-4 border-l-transparent opacity-80">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-dim flex items-center justify-center shrink-0 border border-outline-variant text-on-surface-variant font-label-md text-label-md">
+                                JL
+                            </div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">James Lipton</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Technical Support</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap">1h ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 pr-4 leading-relaxed">
+                        The dashboard is throwing a 500 error when I try to export my Q3 reports. Is there an outage?
+                    </p>
+</div>
+<!-- Ticket Item (Read) -->
+<div class="p-4 border-b border-outline-variant bg-surface-container-lowest hover:bg-surface-container transition-colors cursor-pointer border-l-4 border-l-transparent opacity-80">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-dim overflow-hidden shrink-0 border border-outline-variant">
+<img alt="" class="w-full h-full object-cover" data-alt="young man with short hair wearing a blue shirt outdoors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIQ-L8fdRfkcZvSa6wWilQw5adPZRia82uwUk2z5OGbb0HjV0z0-0iHAh5cMVDZNHDg1RdA7fMSkSIYD27WweJth-TCcR_OLn5r2AtsT7FEsAVl1vxId2w2iawLpKA4ACBgvTjFFxjgz9OUmd3rggVIDkeODcoXebqrfrMf4jaiKQ9WgB4W1fxA-CWX5i3dCU5ZhKuWaM7BT7S07sMvx1FyO3XiNDXdHem6PnQ_ubfvrTqfMthlBv5pntS8zD-unY5ZwkEcyB5ymg"/>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">David Ross</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Feature Request</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap">3h ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 pr-4 leading-relaxed">
+                        It would be great if we could customize the color palette of the embeddable widgets to match our brand.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Right Panel: Active Conversation -->
+<section class="flex-1 flex flex-col h-full bg-surface-container-lowest">
+<!-- Convo Header -->
+<div class="h-[88px] border-b border-outline-variant px-8 flex items-center justify-between shrink-0 bg-surface-container-lowest shadow-sm z-10">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-surface-container-high" id="convoHeaderAvatar">
+<img alt="" class="w-full h-full object-cover" data-alt="portrait of a man with a beard looking serious in natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlHruVRQpT1EPkCpolT4KIUodXarWcIu4lAg9nLIvoO3o8fEOBqLabGNdyNjFKIWiNWnDwnf9Q4YDh7Vny6B6OpxsZhzZxEspVNfNMpbYijqKqaXP34trfmZTtYs8wjm0kyEHZLi5F6mgrxRAO-uX6-LsahR4rquso2wemDnRewgK7CqLwvcjon9IhPHrRah3SNZixKOBIdZCqBz-mmkaPPJ2U9zPGhu0e1JdEdMeqwiKxC7WmQVhoEPzZs57Qz7omKbXGRURtBt8"/>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-3">
+<h2 class="font-h3 text-h3 text-on-surface" id="convoHeaderName">Marcus Chen</h2>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">Premium Tier</span>
+</div>
+<div class="flex items-center gap-4 font-label-sm text-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1" id="convoHeaderEmail"><span class="material-symbols-outlined text-[16px]">mail</span> marcus.chen@example.com</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> Local Time: 14:32</span>
+</div>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 rounded-lg border border-outline-variant font-label-md text-label-md text-on-surface hover:bg-surface-container transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">history</span>
+                        History
+                    </button>
+<button id="resolveBtn" class="px-4 py-2 rounded-lg bg-surface-container-high font-label-md text-label-md text-on-surface hover:bg-surface-variant transition-colors flex items-center gap-2">
+                        Resolve Ticket
+                    </button>
+</div>
+</div>
+<!-- Chat Canvas -->
+<div class="flex-1 overflow-y-auto p-8 flex flex-col gap-6 bg-surface-bright" id="chatCanvas">
+<!-- Date Separator -->
+<div class="flex items-center justify-center">
+<span class="px-3 py-1 bg-surface-container rounded-full font-label-sm text-label-sm text-on-surface-variant border border-outline-variant">Today</span>
+</div>
+<!-- System Message -->
+<div class="flex justify-center">
+<div class="bg-surface-container px-4 py-2 rounded-lg font-body-sm text-body-sm text-on-surface-variant flex items-center gap-2 border border-outline-variant/50">
+<span class="material-symbols-outlined text-[16px]">support_agent</span>
+                        Ticket assigned to Admin User
+                    </div>
+</div>
+<!-- Customer Bubble -->
+<div class="flex gap-4 max-w-[85%] self-start">
+<div class="w-8 h-8 rounded-full overflow-hidden shrink-0 mt-1">
+<img alt="" class="w-full h-full object-cover" data-alt="portrait of a man with a beard looking serious in natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVlWxCsVPYhDE86TRF3Ed_uq8dO7liHniUnMxIxf5zjLUM5t3PiWnEulJN-Ddd7mwlO3pF0wv_-APmqfqRxRgX-1A0U7uF4Ot_ARyWS-MYIZOilnKQ65l3KIeC7vqVPuxuEWGFh6TPxQfewg_dlNsBxUcgtQkK3xf2MlnPfOartXz_mt3Pq-kzUyqpx-oooJ1XagKC_twJ5zB9jfFbOaC2tMk3vvEnegbVV7sIUQZ6Zkp61OaY2DmGKU8scNZjB7iE36UIBy0U3LI"/>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 ml-1">
+<span class="font-label-sm text-label-sm text-on-surface">Marcus Chen</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">10:42 AM</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl rounded-tl-sm p-4 shadow-sm">
+<p class="font-body-base text-body-base text-on-surface leading-relaxed">
+                                Hello, I received the wrong item in my recent shipment (Order #992-B). The packing slip says 'Pro Model' but the box clearly contains the standard version. I need the Pro version for a project starting this weekend. How can we fix this quickly?
+                            </p>
+</div>
+</div>
+</div>
+<!-- Admin Bubble -->
+<div class="flex gap-4 max-w-[85%] self-end flex-row-reverse">
+<div class="w-8 h-8 rounded-full overflow-hidden shrink-0 mt-1">
+<img alt="" class="w-full h-full object-cover" data-alt="close up professional headshot of woman with dark hair in well lit studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1ATgGMa8qqMnSa7gJT0cqYaKwnfuqgvnDQIGStLKrB84bZ1g_OqrN7ojjsraQmclV3MbJs6t6S0yrTu2JaI0K5MpXB0RJb66THfVaXPgTCDOkLx5RmHfRW_8nHN16r4a-I0kqY43kVr51_wtDbbbTpwkh_SFNPcXFdK_aMpcUIUNbO0CiOvMVTOSgAgJPG3ubTKsQs_r0aZtQGsSVXRFpKJpO3_sSsyczblUmJenRCCx-InHO0f0EZYT29Gf5Z7BvUPNEDgmwg5c"/>
+</div>
+<div class="flex flex-col gap-1 items-end">
+<div class="flex items-center gap-2 mr-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">10:45 AM</span>
+<span class="font-label-sm text-label-sm text-on-surface">You</span>
+</div>
+<div class="bg-primary text-on-primary rounded-xl rounded-tr-sm p-4 shadow-sm">
+<p class="font-body-base text-body-base leading-relaxed">
+                                Hi Marcus, I sincerely apologize for the mix-up. Let's get this sorted out right away. I'm overnighting the 'Pro Model' to your address on file right now. You should receive tracking information in a few minutes. 
+                                <br/><br/>
+                                I'll also include a prepaid return label in the box so you can send back the standard version at your convenience. Does that work for you?
+                            </p>
+</div>
+</div>
+</div>
+<!-- Customer Bubble -->
+<div class="flex gap-4 max-w-[85%] self-start">
+<div class="w-8 h-8 rounded-full overflow-hidden shrink-0 mt-1">
+<img alt="" class="w-full h-full object-cover" data-alt="portrait of a man with a beard looking serious in natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqnzjl4xlnhqixbtZ7WWzaTcgmhZn6F9l0g6tQS4GlU15FOXpOh4dPAP8lpev7t2Bqxm6uMHIuFM0IMqr2uPO_Z7qKn2nEtuAo6pIGWRQ2GqUbY5x0o4mL3LAB4cV8kiCqZk-u9V2cxWsIamb4paGWEy-Rs-AIuW-WRdC_pxSFDy2kKq-AQrQj-k6iKplO0UVM2NdXvaywTsVZQFY_G0UPDAxYwK17MCQrIRTEw7-U_K31oACbq6YGXUMbmH6Yv_W3moYqaqcoFNg"/>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 ml-1">
+<span class="font-label-sm text-label-sm text-on-surface">Marcus Chen</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Just now</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl rounded-tl-sm p-4 shadow-sm">
+<p class="font-body-base text-body-base text-on-surface leading-relaxed">
+                                That is fantastic, thank you! Overnight shipping saves my project. I appreciate the quick resolution. I'll drop the other one off at the post office next week.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Composer Area -->
+<div class="p-6 bg-surface-container-lowest border-t border-outline-variant shrink-0">
+<div class="border border-outline-variant rounded-xl bg-surface-bright focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all overflow-hidden flex flex-col">
+<textarea id="replyMessage" class="w-full bg-transparent border-none focus:ring-0 resize-none p-4 font-body-base text-body-base text-on-surface placeholder:text-on-surface-variant outline-none" placeholder="Type your reply to Marcus..." rows="3"></textarea>
+<div class="bg-surface-container px-4 py-3 flex items-center justify-between border-t border-outline-variant/50">
+<!-- Toolbar -->
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-variant transition-colors" title="Attach File">
+<span class="material-symbols-outlined text-[20px]">attach_file</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-variant transition-colors" title="Insert Template">
+<span class="material-symbols-outlined text-[20px]">article</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-variant transition-colors" title="Emoji">
+<span class="material-symbols-outlined text-[20px]">mood</span>
+</button>
+<div class="w-[1px] h-4 bg-outline-variant mx-2"></div>
+<button class="w-8 h-8 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-variant transition-colors font-label-md text-label-md font-bold">
+                                B
+                            </button>
+<button class="w-8 h-8 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-variant transition-colors font-label-md text-label-md italic">
+                                I
+                            </button>
+</div>
+<!-- Send Action -->
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-on-surface-variant hidden sm:inline-block">Press Enter to send</span>
+<button id="sendReplyBtn" class="bg-primary text-on-primary font-label-md text-label-md px-6 py-2.5 rounded-lg hover:bg-primary/90 transition-colors shadow-sm flex items-center gap-2">
+                                Send
+                                <span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/support.js"></script>
+</body></html>

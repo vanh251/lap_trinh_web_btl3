@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Suite - Top VIP Customers Leaderboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed": "#271901",
+                    "on-error-container": "#93000a",
+                    "on-primary": "#ffffff",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "inverse-surface": "#303032",
+                    "outline-variant": "#c6c6cd",
+                    "secondary-fixed": "#d3e4fe",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-container": "#271901",
+                    "inverse-primary": "#bec6e0",
+                    "on-surface": "#1b1b1d",
+                    "surface-bright": "#fcf8fa",
+                    "primary": "#000000",
+                    "outline": "#76777d",
+                    "secondary": "#505f76",
+                    "secondary-container": "#d0e1fb",
+                    "background": "#fcf8fa",
+                    "inverse-on-surface": "#f3f0f2",
+                    "on-primary-container": "#7c839b",
+                    "primary-container": "#131b2e",
+                    "surface-variant": "#e4e2e4",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "tertiary-fixed-dim": "#dec29a",
+                    "on-primary-fixed": "#131b2e",
+                    "surface-container-lowest": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#45464d",
+                    "on-tertiary-fixed-variant": "#574425",
+                    "surface-tint": "#565e74",
+                    "surface-dim": "#dcd9db",
+                    "primary-fixed": "#dae2fd",
+                    "surface-container-low": "#f6f3f5",
+                    "surface-container-highest": "#e4e2e4",
+                    "on-background": "#1b1b1d",
+                    "on-secondary-container": "#54647a",
+                    "on-error": "#ffffff",
+                    "surface-container": "#f0edef",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "on-secondary-fixed": "#0b1c30",
+                    "surface": "#fcf8fa",
+                    "on-tertiary-container": "#98805d",
+                    "tertiary-fixed": "#fcdeb5",
+                    "tertiary": "#000000",
+                    "on-secondary": "#ffffff",
+                    "surface-container-high": "#eae7e9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-sm": "8px",
+                    "stack-lg": "32px",
+                    "stack-md": "16px",
+                    "base-unit": "4px",
+                    "gutter": "16px",
+                    "container-padding": "24px"
+            },
+            "fontFamily": {
+                    "h2": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-base": ["Inter"],
+                    "data-mono": ["Inter"],
+                    "h3": ["Inter"],
+                    "h1": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-base": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "data-mono": ["14px", {"lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                    "h3": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "h1": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- Header Navigation -->
+<header class="bg-surface-container-lowest shadow-sm border-b border-surface-variant sticky top-0 z-40">
+<div class="max-w-7xl mx-auto px-container-padding h-16 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="dashboard" data-weight="fill" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-h3 font-h3 text-primary tracking-tight">Admin Suite</span>
+</div>
+<div>
+<a class="bg-primary hover:bg-primary/90 text-on-primary font-label-md text-label-md px-4 py-2 rounded-DEFAULT transition-colors shadow-sm" href="login.html">
+                    Admin Login
+                </a>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="max-w-7xl mx-auto px-container-padding py-stack-lg mt-8 mb-8 text-center">
+<h1 class="text-h1 font-h1 text-primary mb-stack-sm">Top VIP Customers Leaderboard</h1>
+<p class="text-body-base font-body-base text-on-surface-variant max-w-2xl mx-auto">
+                Celebrating our most dedicated shoppers. This leaderboard highlights the incredible individuals who consistently choose our platform, driving exceptional volume and setting the standard for loyalty.
+            </p>
+</section>
+<!-- Leaderboard Grid -->
+<section class="max-w-7xl mx-auto px-container-padding pb-stack-lg">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter" id="vipGrid">
+<!-- Rank 1 Card -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl p-6 shadow-sm hover:bg-surface-container-low transition-colors relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-yellow-400 to-yellow-600"></div>
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-surface-variant flex-shrink-0 relative">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="professional headshot of an asian business woman smiling softly against a neutral grey background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACvL9EXKkVyHy7AHoh-iT1EtAWQS82VJaiXcx06C0UPBaouSbnaNCKmPgpCKwMR94x_WHiBIhLDnzmEyzPNOkC9jxJMn6EaUy_Ne6e-k2o3vgQ5c4akofL0XcD51Xmksr9M9QnQymUXjNciD4lEo6W-3rvvaT0YstknnteimY_p0KJaOvqnx_OGpdWftZ9KvqBjzF2A_d1TjYO-feCr6O2umMKKXW-Hu8OrJjChFbk-E-OD9Iee_hgibCrDjwgnjnU6AxZiZ5i3rQ"/>
+<div class="absolute -bottom-1 -right-1 bg-surface-container-lowest rounded-full p-0.5">
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="workspace_premium" data-weight="fill" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+</div>
+<div>
+<h3 class="text-h3 font-h3 text-on-surface line-clamp-1">Nguyễn Thị Mai</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Rank #1</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-6 pt-4 border-t border-surface-variant">
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-1">Total Orders</p>
+<p class="text-data-mono font-data-mono text-on-surface">1,245</p>
+</div>
+<div class="text-right">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-1">Total Spent</p>
+<p class="text-data-mono font-data-mono text-primary font-bold">1.250.000.000 ₫</p>
+</div>
+</div>
+</div>
+<!-- Rank 2 Card -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl p-6 shadow-sm hover:bg-surface-container-low transition-colors relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-gray-300 to-gray-500"></div>
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-surface-variant flex-shrink-0">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="professional headshot of an asian business man looking confident against a light blurred office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOCOltKJsujARXQOyY1lTjg_U7ozz1isvvVPoLywyfd_TtN54xGaYFht7fKMBsVSWzwWgg2cWVwPJwWWfpCfzgPNt56o22V0uObwSKxxcp01H9R8AP7LGdlA6Rb9Y_Gm677aUnVOjOZgK7bHND3zzDH0rn72fkn64PQO1GBBsygqtWKnSVtzjZzY3noP0Bow9HagQl7Ekq0BgVVQbUW_ja-jvZuaqF3cosqNua577K44D1j4luyW6CslHBgrtd-zIlpz71K_S-w0M"/>
+</div>
+<div>
+<h3 class="text-h3 font-h3 text-on-surface line-clamp-1">Trần Văn Hùng</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Rank #2</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-6 pt-4 border-t border-surface-variant">
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-1">Total Orders</p>
+<p class="text-data-mono font-data-mono text-on-surface">982</p>
+</div>
+<div class="text-right">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-1">Total Spent</p>
+<p class="text-data-mono font-data-mono text-primary font-bold">980.500.000 ₫</p>
+</div>
+</div>
+</div>
+<!-- Rank 3 Card -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl p-6 shadow-sm hover:bg-surface-container-low transition-colors relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-700 to-amber-900"></div>
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-surface-variant flex-shrink-0">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="professional headshot of a young asian woman with glasses looking bright and friendly in an urban setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6g8_Ki2-8TQO9kOiyZPCerO7xKy9aZSHbPEAjS56UKEi0Njh7iDMBsrt_LF-eomXOYfd8itwm2Yo2E-slPIucC-RT1yicVyPOWnUnPsX7JXqL8EdZdZmAUJT28iSwX1V7j11ujYRfYrsNQubmj5aD8S1VjATxJcNSWDEQkUEv4V0c1xBKYMrfadzlzcvNvrMJObgqHSrfOk8K5qfIlaw6jjHiILJu3wRWXWqdf-fgTBiZ60YG0lYcMX8B0-KDxE0nPG1SXpkTyv4"/>
+</div>
+<div>
+<h3 class="text-h3 font-h3 text-on-surface line-clamp-1">Lê Minh Ngọc</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Rank #3</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-6 pt-4 border-t border-surface-variant">
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-1">Total Orders</p>
+<p class="text-data-mono font-data-mono text-on-surface">850</p>
+</div>
+<div class="text-right">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-1">Total Spent</p>
+<p class="text-data-mono font-data-mono text-primary font-bold">845.200.000 ₫</p>
+</div>
+</div>
+</div>
+<!-- Rank 4 Card -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl p-6 shadow-sm hover:bg-surface-container-low transition-colors">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-full overflow-hidden border border-surface-variant flex-shrink-0">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="professional headshot of a mature asian man with a serious expression outdoors with natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8NNvx_gm-AqApdBqcWHyufdzTA0yDG5b0xbPF4c2vaB7oPiTuBE2SzhkkF_GuyKKnbkLvbKtVhl5Vapl6hL98i8uhG3rl5-n3qZ4azIrtSIL-C9um-AtFxmBIfL1IDq9m9wJVyO1hKKioSwULtx09PAVagGBjcFs3M5A6gN0oJn8numoXvxhE8BRbMmH4DoYo1vrx-vyl9KiaJan7t0NPb6ExWkBEpaAomj9wqykBkx1y2Gas0eLSNoA-mbA85wr_HPyp8zvQC4w"/>
+</div>
+<div>
+<h3 class="text-h3 font-h3 text-on-surface line-clamp-1">Phạm Quang Đạt</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Rank #4</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-6 pt-4 border-t border-surface-variant">
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-1">Total Orders</p>
+<p class="text-data-mono font-data-mono text-on-surface">712</p>
+</div>
+<div class="text-right">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-1">Total Spent</p>
+<p class="text-data-mono font-data-mono text-on-surface">650.000.000 ₫</p>
+</div>
+</div>
+</div>
+<!-- Rank 5 Card -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl p-6 shadow-sm hover:bg-surface-container-low transition-colors">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-full overflow-hidden border border-surface-variant flex-shrink-0">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="professional headshot of an asian woman in her 30s with a warm smile in a modern office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDde754w7ZVUwR-4xhH9qFqr6YZktUgmq1xYDiJAMZfJq1EZ5gQJHHtxdM9pHar2rQLyGM6KA7GB9LIAKMy4uobji5CPjQTxzM4hc-4t9J5PUJ3FDtF3_SyTuVL8cbW-M2636q2gax73vuzNCIp_74JVz5AAt9xWPLOewvlZ8qrQ-Pv5lVNIZZYGv9v9OgXEHeEzixyv2iCyepFUJRhn7pScREf604t1oDnFGrorqEBllO1p5dfsilXq_cVFoyrqaHKGrnObF4hqHE"/>
+</div>
+<div>
+<h3 class="text-h3 font-h3 text-on-surface line-clamp-1">Hoàng Thị Lan</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Rank #5</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-6 pt-4 border-t border-surface-variant">
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-1">Total Orders</p>
+<p class="text-data-mono font-data-mono text-on-surface">689</p>
+</div>
+<div class="text-right">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-1">Total Spent</p>
+<p class="text-data-mono font-data-mono text-on-surface">590.800.000 ₫</p>
+</div>
+</div>
+</div>
+<!-- Rank 6 Card -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl p-6 shadow-sm hover:bg-surface-container-low transition-colors">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-full overflow-hidden border border-surface-variant flex-shrink-0">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="professional headshot of a young asian man with short hair looking directly at camera with neutral expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCl7Khy8eIhU5mlazDz7UG-01PBxVVaK8pMeZH19VHuFElfrlgnxGsfQlmKe-PQb8wkdtceDWbPZpYaxBmJS5mxmeG3_Axe9k7XBAlslvYqcmkLj_U_uXdOi5d5mLQiChteVxcMVtBxMRDAGq17c2OyNVirLEAM-CUmH70Kz82OY4WoUHcwfnYoAcl_ue-ZB9dy1mNYdzNfroatgt26YpK7Qo0qlIz1JqZoTLq76ImiCJhKX1-zyowxWaxKs1UDKPoJqYk5LlYXE0c"/>
+</div>
+<div>
+<h3 class="text-h3 font-h3 text-on-surface line-clamp-1">Vũ Đức Anh</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Rank #6</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-6 pt-4 border-t border-surface-variant">
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-1">Total Orders</p>
+<p class="text-data-mono font-data-mono text-on-surface">645</p>
+</div>
+<div class="text-right">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-1">Total Spent</p>
+<p class="text-data-mono font-data-mono text-on-surface">512.400.000 ₫</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 text-center">
+<button class="bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low text-on-surface font-label-md text-label-md px-6 py-2 rounded-DEFAULT transition-colors shadow-sm inline-flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="expand_more">expand_more</span>
+                    Load More VIPs
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-surface-variant py-8 mt-auto">
+<div class="max-w-7xl mx-auto px-container-padding text-center">
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+                © 2024 Admin Suite. All rights reserved.
+            </p>
+</div>
+</footer>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/dashboard.js"></script>
+</body></html>
